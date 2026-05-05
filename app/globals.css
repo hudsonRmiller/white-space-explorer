@@ -1,0 +1,709 @@
+:root {
+  /* white with the faintest cool tint, like a journal page */
+  --bg: #ffffff;
+  --bg-tint: #f4f8fc;     /* pale blue, used for proposal expansion */
+  --bg-soft: #f8fafc;     /* very subtle grey-blue */
+
+  /* near-black navy text, very high contrast */
+  --text: #0d1b2e;        /* primary, ~17:1 on white */
+  --text-soft: #3d4a5d;   /* secondary, ~9:1 */
+  --text-muted: #6b7689;  /* tertiary metadata, ~5:1 */
+
+  /* classic academic-journal blue */
+  --accent: #1a4f8b;          /* links, numerals, accent text */
+  --accent-strong: #0d3b6e;   /* hover */
+  --accent-soft: #5a82b3;     /* subdued */
+  --accent-pale: #c8d8ec;     /* proposal border, soft underlines */
+
+  /* rules */
+  --rule: #d6dde6;
+  --rule-soft: #e8edf3;
+
+  --error: #b3261e;
+  --error-bg: #fdeceb;
+
+  --max-width: 760px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-pale);
+}
+a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+::selection {
+  background: var(--accent-pale);
+  color: var(--text);
+}
+
+/* ============================================================
+   layout
+   ============================================================ */
+
+.shell {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 88px 36px 120px;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 48px 22px 80px;
+  }
+  html,
+  body {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   header — asymmetric typography
+   ============================================================ */
+
+.header {
+  margin-bottom: 64px;
+}
+
+.title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 56px;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: var(--text);
+}
+
+.title-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38px;
+  color: var(--accent);
+  margin-top: 4px;
+  margin-left: 38px;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 42px;
+  }
+  .title-accent {
+    font-size: 30px;
+    margin-left: 24px;
+  }
+}
+
+.subtitle {
+  margin-top: 28px;
+  color: var(--text-soft);
+  font-size: 17px;
+  line-height: 1.6;
+  font-style: italic;
+  max-width: 560px;
+}
+
+/* ============================================================
+   how it works — numbered steps, journal-native
+   ============================================================ */
+
+.how-it-works {
+  list-style: none;
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.how-it-works li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.how-it-works li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.how-step-num {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--accent-soft);
+  flex-shrink: 0;
+  line-height: 1;
+  min-width: 18px;
+  position: relative;
+  top: 1px;
+}
+
+/* ============================================================
+   search form — minimalist underline
+   ============================================================ */
+
+.search {
+  margin-top: 44px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 160ms ease;
+}
+
+.search:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 14px 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.btn {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  padding: 14px 0 14px 20px;
+  font-family: var(--font-sans), -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--accent-strong);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   loading & error
+   ============================================================ */
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-soft);
+  margin-top: 56px;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--rule);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  margin-top: 36px;
+  padding: 18px 20px;
+  background: var(--error-bg);
+  border-left: 2px solid var(--error);
+  color: #6b1812;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* ============================================================
+   field heading shown after results load
+   ============================================================ */
+
+.field-heading {
+  margin-top: 72px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.field-heading-eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.field-heading-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   sections — vertical flow, no cards
+   ============================================================ */
+
+.section {
+  margin-top: 56px;
+}
+
+.section-label {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* landscape */
+
+.landscape {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.landscape-block-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.landscape-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landscape-list li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  padding-left: 20px;
+  position: relative;
+}
+
+.landscape-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   hypotheses — manuscript-numbered, no cards
+   ============================================================ */
+
+.hypotheses {
+  display: flex;
+  flex-direction: column;
+}
+
+.hyp {
+  position: relative;
+  padding: 40px 0 40px 76px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.hyp:first-child {
+  padding-top: 8px;
+}
+
+.hyp:last-child {
+  border-bottom: none;
+}
+
+.hyp-numeral {
+  position: absolute;
+  left: 0;
+  top: 38px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--accent-soft);
+  line-height: 1;
+  width: 60px;
+}
+
+.hyp:first-child .hyp-numeral {
+  top: 6px;
+}
+
+@media (max-width: 640px) {
+  .hyp {
+    padding-left: 0;
+  }
+  .hyp-numeral {
+    position: static;
+    margin-bottom: 8px;
+    font-size: 32px;
+    width: auto;
+  }
+}
+
+.hyp-tag {
+  display: inline-block;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* tag colors that work on white — distinct journal section colors */
+.hyp-tag.methodological {
+  color: #146b8c; /* teal-blue, distinct from main blue */
+}
+.hyp-tag.theoretical {
+  color: #7e3f99; /* purple */
+}
+.hyp-tag.empirical {
+  color: #2d6a3e; /* forest green */
+}
+.hyp-tag.interdisciplinary {
+  color: #b85c1f; /* burnt orange */
+}
+
+.hyp-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.hyp-meta {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hyp-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hyp-meta-value {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.hyp-statement {
+  font-size: 17.5px;
+  line-height: 1.65;
+  margin-bottom: 22px;
+  color: var(--text);
+}
+
+.hyp-section {
+  margin-top: 18px;
+}
+
+.hyp-section-label {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.hyp-section-body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.hyp-actions {
+  margin-top: 28px;
+}
+
+.btn-develop {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--accent-pale);
+  color: var(--accent);
+  padding: 4px 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.btn-develop:hover:not(:disabled) {
+  border-bottom-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.btn-develop:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   proposal — light blue tint, like a sidebar in a journal
+   ============================================================ */
+
+.proposal {
+  margin-top: 32px;
+  padding: 28px 30px;
+  background: var(--bg-tint);
+  border-left: 3px solid var(--accent);
+  animation: slideDown 280ms ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proposal-eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.proposal-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.proposal-abstract {
+  font-style: italic;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--accent-pale);
+}
+
+.proposal-block {
+  margin-top: 22px;
+}
+
+.proposal-block-label {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.proposal-block-body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.proposal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.proposal-list li {
+  font-size: 16px;
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.proposal-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-soft);
+}
+
+.proposal-pair-list li {
+  padding-left: 0;
+}
+.proposal-pair-list li::before {
+  content: none;
+}
+
+.pair-name {
+  font-weight: 500;
+  color: var(--text);
+  font-style: italic;
+}
+.pair-why {
+  color: var(--text-soft);
+  font-size: 15.5px;
+  margin-top: 2px;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   sources — bibliography style
+   ============================================================ */
+
+.sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.source {
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.source-ref {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.source-title {
+  flex: 1;
+  color: var(--text);
+}
+
+.source-title a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.source-title a:hover {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.source-meta {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 14.5px;
+}
+
+/* ============================================================
+   footer
+   ============================================================ */
+
+.footer {
+  margin-top: 96px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
